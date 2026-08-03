@@ -1,0 +1,109 @@
+[
+  {
+    "id": "credit-traveller",
+    "title": "ADCB Traveller Credit Card",
+    "cardType": "credit",
+    "category": "travel",
+    "minSalary": 15000.0,
+    "annualFee": "AED 1,050",
+    "benefits": [
+      "0% foreign exchange rate fee on all international purchases",
+      "Up to 20% discount on hotel bookings and flight tickets via Cleartrip",
+      "Complimentary airport lounge access worldwide for cardholder and guest",
+      "Earn 2 TouchPoints per AED 1 spent on all transactions"
+    ]
+  },
+  {
+    "id": "credit-cashback",
+    "title": "ADCB 365 Cashback Credit Card",
+    "cardType": "credit",
+    "category": "cashback",
+    "minSalary": 5000.0,
+    "annualFee": "AED 367.50 (Free for Year 1)",
+    "benefits": [
+      "3% cashback on supermarket and utility bill payments",
+      "6% cashback on dining transactions",
+      "5% cashback on fuel purchases",
+      "1% cashback on all other retail spending"
+    ]
+  },
+  {
+    "id": "credit-rewards",
+    "title": "ADCB TouchPoints Platinum Credit Card",
+    "cardType": "credit",
+    "category": "lifestyle",
+    "minSalary": 15000.0,
+    "annualFee": "Free for Life",
+    "benefits": [
+      "Earn up to 10,000 bonus TouchPoints on monthly spend thresholds",
+      "Buy 1 Get 1 free movie tickets at Vox Cinemas",
+      "Discounts of up to 30% at over 1,400 partner restaurants across the UAE"
+    ]
+  },
+  {
+    "id": "credit-etihad",
+    "title": "ADCB Etihad Guest Signature Credit Card",
+    "cardType": "credit",
+    "category": "etihad",
+    "minSalary": 15000.0,
+    "annualFee": "AED 1,050",
+    "benefits": [
+      "Up to 35,000 welcome Etihad Guest Miles on signup",
+      "Earn 1.5 Etihad Guest Miles per USD spent on international transactions",
+      "Complimentary golf access at premium golf clubs in the UAE",
+      "Unlimited complimentary access to over 1,000 airport lounges globally"
+    ]
+  },
+  {
+    "id": "credit-lulu",
+    "title": "ADCB Lulu Platinum Credit Card",
+    "cardType": "credit",
+    "category": "daily spends",
+    "minSalary": 5000.0,
+    "annualFee": "Free for Life",
+    "benefits": [
+      "Up to 5% savings in Lulu Points at LuLu Hypermarkets and online stores",
+      "Complimentary lounge access at selected Middle East and North Africa airports",
+      "Exclusive in-store LuLu discount offers and priority checkout counters"
+    ]
+  },
+  {
+    "id": "debit-millionaire",
+    "title": "ADCB Millionaire Destiny Debit Card",
+    "cardType": "debit",
+    "category": "lifestyle",
+    "minSalary": 5000.0,
+    "annualFee": "Free for Life",
+    "benefits": [
+      "Automatic entry into Millionaire Destiny draws with chances to win AED 1 Million",
+      "Higher daily ATM cash withdrawal and retail purchase limits",
+      "Earn TouchPoints on all retail purchases worldwide"
+    ]
+  },
+  {
+    "id": "debit-touchpoints",
+    "title": "ADCB TouchPoints Debit Card",
+    "cardType": "debit",
+    "category": "daily spends",
+    "minSalary": 5000.0,
+    "annualFee": "Free for Life",
+    "benefits": [
+      "Earn TouchPoints on all retail purchases in UAE and internationally",
+      "Accepted at millions of merchant outlets and ATMs worldwide",
+      "Secure contactless payment technology with SMS transaction alerts"
+    ]
+  },
+  {
+    "id": "debit-aspire",
+    "title": "ADCB Aspire Debit Card",
+    "cardType": "debit",
+    "category": "daily spends",
+    "minSalary": 0.0,
+    "annualFee": "Free for Life",
+    "benefits": [
+      "Up to 10% discount at selected dining and lifestyle merchants in the UAE",
+      "Zero fees on account access at ADCB ATMs",
+      "Instant card issuance upon account opening"
+    ]
+  }
+]

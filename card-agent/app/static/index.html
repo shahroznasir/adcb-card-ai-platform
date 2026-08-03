@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADCB Card Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #334155;
+            padding: 20px;
+        }
+        .chat-card {
+            width: 100%;
+            max-width: 440px;
+            height: 620px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .chat-header {
+            background: linear-gradient(135deg, #8c1d1d 0%, #661010 100%);
+            padding: 20px 24px;
+            color: #ffffff;
+            position: relative;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .chat-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #d4af37; /* Gold Accent */
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #d4af37;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .header-info h2 {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        .header-info p {
+            font-size: 11px;
+            color: #e2e8f0;
+            margin-top: 1px;
+        }
+        .chat-messages {
+            flex-grow: 1;
+            padding: 24px;
+            overflow-y: auto;
+            background-color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .message-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            max-width: 85%;
+        }
+        .message-row.user-row {
+            align-self: flex-end;
+            justify-content: flex-end;
+        }
+        .message-row.assistant-row {
+            align-self: flex-start;
+        }
+        .avatar {
+            width: 28px;
+            height: 28px;
+            background-color: #8c1d1d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            flex-shrink: 0;
+            margin-bottom: 2px;
+        }
+        .message {
+            padding: 12px 16px;
+            font-size: 13.5px;
+            line-height: 1.5;
+            word-wrap: break-word;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+        .user-message {
+            background-color: #1e293b; /* Premium slate */
+            color: #ffffff;
+            border-radius: 16px 16px 4px 16px;
+        }
+        .assistant-message {
+            background-color: #ffffff;
+            color: #334155;
+            border-radius: 16px 16px 16px 4px;
+            border: 1px solid #f1f5f9;
+        }
+        .card-img-container {
+            margin: 8px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            max-width: 220px;
+        }
+        .chat-card-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .chat-input-container {
+            padding: 16px 20px;
+            background-color: #ffffff;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .input-wrapper {
+            flex-grow: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        #user-input {
+            width: 100%;
+            padding: 12px 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            outline: none;
+            font-size: 13.5px;
+            font-family: inherit;
+            color: #334155;
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+        #user-input:focus {
+            border-color: #8c1d1d;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(140, 29, 29, 0.1);
+        }
+        #send-btn {
+            background-color: #8c1d1d;
+            color: #ffffff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(140, 29, 29, 0.2);
+        }
+        #send-btn:hover {
+            background-color: #701616;
+            transform: scale(1.05);
+        }
+        #send-btn:active {
+            transform: scale(0.95);
+        }
+        #send-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+            transform: translateX(1px);
+        }
+        /* Custom Scrollbar */
+        .chat-messages::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-card">
+        <div class="chat-header">
+            <div class="header-content">
+                <div class="brand-icon">A</div>
+                <div class="header-info">
+                    <h2>ADCB Card Assistant</h2>
+                    <p>AI Card Selection Specialist</p>
+                </div>
+            </div>
+        </div>
+        <div class="chat-messages" id="chatbox"></div>
+        <div class="chat-input-container">
+            <div class="input-wrapper">
+                <input type="text" id="user-input" placeholder="Type a message..." autocomplete="off">
+            </div>
+            <button id="send-btn" title="Send message">
+                <svg viewBox="0 0 24 24">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const chatbox = document.getElementById('chatbox');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        let chatHistory = [];
+
+        function formatMarkdown(text) {
+            // Escape HTML characters
+            let html = text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+
+            // Parse markdown images: ![alt](url)
+            html = html.replace(/!\[(.*?)\]\((.*?)\)/g, '<div class="card-img-container"><img src="$2?t=' + Date.now() + '" class="chat-card-img" alt="$1"></div>');
+
+            // Parse bold text: **text**
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+            // Parse inline code: `text`
+            html = html.replace(/`(.*?)`/g, '<code>$1</code>');
+
+            // Convert newlines to breaks
+            html = html.replace(/\n/g, '<br>');
+
+            return html;
+        }
+
+        function appendMessage(role, content) {
+            const rowDiv = document.createElement('div');
+            rowDiv.className = `message-row ${role}-row`;
+
+            if (role === 'assistant') {
+                const avatar = document.createElement('div');
+                avatar.className = 'avatar';
+                avatar.innerText = 'A';
+                rowDiv.appendChild(avatar);
+            }
+
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${role}-message`;
+            msgDiv.innerHTML = formatMarkdown(content);
+            rowDiv.appendChild(msgDiv);
+
+            chatbox.appendChild(rowDiv);
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+
+            appendMessage('user', message);
+            userInput.value = '';
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        history: chatHistory
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Server error');
+                }
+
+                const data = await response.json();
+                appendMessage('assistant', data.response);
+                chatHistory = data.history;
+            } catch (err) {
+                appendMessage('assistant', 'Error connecting to agent: ' + err.message);
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Trigger welcome greeting on page load
+        window.addEventListener('load', () => {
+            appendMessage('assistant', 'Hello! Welcome to ADCB. How can I help you today?');
+            // Seed history
+            chatHistory.push({role: 'assistant', content: 'Hello! Welcome to ADCB. How can I help you today?'});
+        });
+    </script>
+</body>
+</html>
